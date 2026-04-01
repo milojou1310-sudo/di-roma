@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Di Roma Pizzeria — Habay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F3EC;
+    --warm-white: #FDFAF6;
+    --red: #C5382A;
+    --red-dark: #9E2B20;
+    --red-light: #E8463A;
+    --charcoal: #1E1A17;
+    --gray-warm: #6B6057;
+    --gray-light: #E8E1D8;
+    --gold: #C4922A;
+    --gold-light: #E8B84B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(30, 26, 23, 0.96);
+    padding: 14px 48px;
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    letter-spacing: 0.08em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--red-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(197,56,42,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(196,146,42,0.2) 0%, transparent 50%),
+      #1E1A17;
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 24px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold-light);
+    opacity: 0.6;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 10vw, 110px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red-light);
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 28px);
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 48px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+  .btn-secondary {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1.2s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── BAND ── */
+  .band {
+    background: var(--red);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .band-inner {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: ticker 18s linear infinite;
+  }
+  .band-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 40px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .band-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* ── SECTION SHARED ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--red);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 120px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+  .about-text p {
+    color: var(--gray-warm);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 28px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+  .stat {
+    background: var(--cream);
+    padding: 28px 24px;
+  }
+  .stat:first-child { border-radius: 12px 0 0 0; }
+  .stat:nth-child(2) { border-radius: 0 12px 0 0; }
+  .stat:nth-child(3) { border-radius: 0 0 0 12px; }
+  .stat:last-child { border-radius: 0 0 12px 0; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--gray-warm);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--charcoal);
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .pizza-illustration {
+    width: 260px;
+    height: 260px;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: 32px;
+    right: -20px;
+    background: var(--red);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(197,56,42,0.4);
+  }
+  .about-badge strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .about-badge span {
+    font-size: 12px;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--charcoal);
+    padding: 120px 64px;
+  }
+  .menu-header {
+    max-width: 1200px;
+    margin: 0 auto 72px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .menu-header .section-label { color: var(--gold-light); }
+  .menu-header .section-label::after { background: var(--gold-light); }
+  .menu-header .section-title { color: #fff; }
+  .menu-note {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    max-width: 280px;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .menu-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .menu-item {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+  .menu-item:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(197,56,42,0.3);
+  }
+  .menu-item:first-child { border-radius: 12px 0 0 0; }
+  .menu-item:nth-child(3) { border-radius: 0 12px 0 0; }
+  .menu-item:nth-last-child(3) { border-radius: 0 0 0 12px; }
+  .menu-item:last-child { border-radius: 0 0 12px 0; }
+  .menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    font-weight: 400;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .menu-item-desc {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+  .menu-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    border: 1px solid rgba(232,70,58,0.3);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── AVIS ── */
+  .reviews-section {
+    padding: 120px 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .rating-big {
+    text-align: right;
+  }
+  .rating-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+  }
+  .rating-count {
+    font-size: 13px;
+    color: var(--gray-warm);
+    margin-top: 4px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 36px 32px;
+  }
+  .review-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 18px; }
+  .review-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--gray-warm);
+    font-style: italic;
+  }
+  .review-text::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 40px; color: var(--red); line-height: 0; vertical-align: -18px; margin-right: 2px; }
+  .review-author {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--charcoal);
+  }
+  .review-date {
+    font-size: 12px;
+    color: var(--gray-warm);
+  }
+
+  /* ── INFO / CTA ── */
+  .info-section {
+    background: var(--red);
+    padding: 100px 64px;
+  }
+  .info-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .info-section .section-label { color: rgba(255,255,255,0.65); }
+  .info-section .section-label::after { background: rgba(255,255,255,0.65); }
+  .info-section .section-title { color: #fff; }
+  .info-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 24px;
+  }
+  .info-details {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .info-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .info-icon svg { width: 20px; height: 20px; fill: #fff; }
+  .info-row-text strong {
+    display: block;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .info-row-text span {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .info-cta-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .info-cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .info-cta-box p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .btn-white {
+    display: inline-block;
+    background: #fff;
+    color: var(--red-dark);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+  .btn-white-outline {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 2px;
+    margin-top: 12px;
+    transition: background 0.2s;
+  }
+  .btn-white-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111008;
+    padding: 56px 64px 40px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 36px;
+    margin-bottom: 28px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: #fff;
+  }
+  .footer-logo span { color: var(--red-light); }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    color: rgba(255,255,255,0.25);
+    font-size: 12px;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 14px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.35; transform: scaleY(1); }
+    50%       { opacity: 0.7;  transform: scaleY(1.1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+    .about-visual { display: none; }
+    .menu-section { padding: 80px 24px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .menu-note { text-align: left; }
+    .reviews-section { padding: 80px 24px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .rating-big { text-align: left; }
+    .info-section { padding: 80px 24px; }
+    .info-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 40px 24px; }
+    .footer-inner { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .footer-links { flex-wrap: wrap; gap: 20px; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .menu-item:first-child,
+    .menu-item:nth-child(3),
+    .menu-item:nth-last-child(3),
+    .menu-item:last-child { border-radius: 0; }
+    .menu-item:first-child { border-radius: 12px 12px 0 0; }
+    .menu-item:last-child  { border-radius: 0 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Di Roma</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#contact" class="nav-cta">Commander</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pizzeria — Habay, Belgique</div>
+    <h1 class="hero-title">Di <em>Roma</em></h1>
+    <p class="hero-subtitle">L'art napolitain au cœur de l'Ardenne</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Voir le menu</a>
+      <a href="#contact" class="btn-secondary">Commander</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-inner">
+    <div class="band-item"><span>Pâte maison</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Ingrédients frais</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Sur place & À emporter</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Livraison disponible</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Personnalisable</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Note 4,6 / 5</span><div class="band-dot"></div></div>
+    <!-- duplicate for infinite scroll -->
+    <div class="band-item"><span>Pâte maison</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Ingrédients frais</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Sur place & À emporter</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Livraison disponible</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Personnalisable</span><div class="band-dot"></div></div>
+    <div class="band-item"><span>Note 4,6 / 5</span><div class="band-dot"></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label">Notre histoire</div>
+    <h2 class="section-title">La vraie pizza,<br><em>généreuse</em> et authentique</h2>
+    <p>Chez Di Roma, chaque pizza est une déclaration d'amour à la tradition italienne. Une pâte travaillée maison, une garniture généreuse avec de bons produits frais — et un four qui ne ment pas.</p>
+    <p>Situés au cœur d'Habay, nous accueillons familles, amis et gourmands dans un cadre chaleureux. Commandez sur place, emportez ou faites-vous livrer.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-number">4,6</div>
+        <div class="stat-label">Note Google</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">33</div>
+        <div class="stat-label">Avis clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10€</div>
+        <div class="stat-label">À partir de</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Fait maison</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <!-- SVG pizza illustration -->
+      <svg class="pizza-illustration" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Crust outer -->
+        <circle cx="130" cy="130" r="118" fill="#C4722A" opacity="0.9"/>
+        <!-- Crust texture -->
+        <circle cx="130" cy="130" r="118" fill="none" stroke="#9E5820" stroke-width="8" stroke-dasharray="4 8" opacity="0.4"/>
+        <!-- Sauce -->
+        <circle cx="130" cy="130" r="104" fill="#C5382A"/>
+        <!-- Cheese -->
+        <circle cx="130" cy="130" r="96" fill="#F0C060" opacity="0.85"/>
+        <!-- Cheese blobs -->
+        <ellipse cx="108" cy="108" rx="22" ry="18" fill="#E8B440" opacity="0.7"/>
+        <ellipse cx="155" cy="115" rx="18" ry="14" fill="#EBC450" opacity="0.65"/>
+        <ellipse cx="120" cy="152" rx="20" ry="16" fill="#E6B03C" opacity="0.7"/>
+        <ellipse cx="148" cy="148" rx="16" ry="13" fill="#EBC450" opacity="0.6"/>
+        <!-- Tomato slices -->
+        <circle cx="115" cy="104" r="12" fill="#C5382A" opacity="0.9"/>
+        <circle cx="115" cy="104" r="12" fill="none" stroke="#9E2B20" stroke-width="1" opacity="0.5"/>
+        <line x1="115" y1="92" x2="115" y2="116" stroke="#9E2B20" stroke-width="1" opacity="0.6"/>
+        <line x1="103" y1="104" x2="127" y2="104" stroke="#9E2B20" stroke-width="1" opacity="0.6"/>
+        <circle cx="148" cy="110" r="10" fill="#C5382A" opacity="0.85"/>
+        <line x1="148" y1="100" x2="148" y2="120" stroke="#9E2B20" stroke-width="0.8" opacity="0.5"/>
+        <line x1="138" y1="110" x2="158" y2="110" stroke="#9E2B20" stroke-width="0.8" opacity="0.5"/>
+        <!-- Olives -->
+        <ellipse cx="130" cy="130" rx="8" ry="8" fill="#2D2D1E"/>
+        <ellipse cx="130" cy="130" rx="3" ry="3" fill="#555533" opacity="0.8"/>
+        <ellipse cx="108" cy="145" rx="7" ry="7" fill="#2D2D1E"/>
+        <ellipse cx="108" cy="145" rx="2.5" ry="2.5" fill="#555533" opacity="0.8"/>
+        <ellipse cx="150" cy="138" rx="6" ry="6" fill="#2D2D1E"/>
+        <ellipse cx="150" cy="138" rx="2" ry="2" fill="#555533" opacity="0.8"/>
+        <!-- Basil leaves -->
+        <ellipse cx="120" cy="122" rx="8" ry="5" fill="#2D6A2D" transform="rotate(-30 120 122)" opacity="0.9"/>
+        <ellipse cx="140" cy="158" rx="7" ry="4" fill="#2D6A2D" transform="rotate(20 140 158)" opacity="0.9"/>
+        <ellipse cx="102" cy="128" rx="6" ry="4" fill="#3A803A" transform="rotate(-50 102 128)" opacity="0.8"/>
+        <!-- Crust highlight -->
+        <circle cx="130" cy="130" r="104" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      </svg>
+      <div class="about-badge">
+        <strong>★ 4,6</strong>
+        <span>33 avis Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">Notre carte</div>
+      <h2 class="section-title" style="color:#fff;">Nos <em style="color:var(--red-light)">pizzas</em></h2>
+    </div>
+    <p class="menu-note">Toutes nos pizzas sont personnalisables selon vos envies. N'hésitez pas à demander.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Margherita</div>
+        <div class="menu-item-price">10 €</div>
+      </div>
+      <div class="menu-item-desc">Sauce tomate, mozzarella fior di latte, basilic frais, huile d'olive extra vierge</div>
+      <span class="menu-tag">Classique</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Regina</div>
+        <div class="menu-item-price">13 €</div>
+      </div>
+      <div class="menu-item-desc">Sauce tomate, mozzarella, jambon cuit, champignons frais</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Quattro Formaggi</div>
+        <div class="menu-item-price">14 €</div>
+      </div>
+      <div class="menu-item-desc">Mozzarella, gorgonzola, emmental, parmesan, crème légère</div>
+      <span class="menu-tag">Végétarien</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Diavola</div>
+        <div class="menu-item-price">13 €</div>
+      </div>
+      <div class="menu-item-desc">Sauce tomate, mozzarella, salami pimenté, piment rouge</div>
+      <span class="menu-tag">Épicé</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Prosciutto</div>
+        <div class="menu-item-price">15 €</div>
+      </div>
+      <div class="menu-item-desc">Base crème, mozzarella, prosciutto crudo, roquette, copeaux de parmesan</div>
+      <span class="menu-tag">Signature</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Calzone</div>
+        <div class="menu-item-price">14 €</div>
+      </div>
+      <div class="menu-item-desc">Pizza repliée, farcie de ricotta, épinards, jambon et mozzarella</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Capricciosa</div>
+        <div class="menu-item-price">14 €</div>
+      </div>
+      <div class="menu-item-desc">Sauce tomate, mozzarella, jambon, olives, artichauts, champignons</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Végétarienne</div>
+        <div class="menu-item-price">13 €</div>
+      </div>
+      <div class="menu-item-desc">Sauce tomate, mozzarella, poivrons grillés, courgettes, olives, tomates cerises</div>
+      <span class="menu-tag">Végétarien</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <div class="menu-item-name">Pizza du Jour</div>
+        <div class="menu-item-price">À demander</div>
+      </div>
+      <div class="menu-item-desc">Notre création du moment selon les produits frais du marché. Demandez à l'équipe !</div>
+      <span class="menu-tag">Spéciale</span>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label">Ce qu'ils disent</div>
+      <h2 class="section-title">Avis de nos <em>clients</em></h2>
+    </div>
+    <div class="rating-big">
+      <div class="rating-number">4,6</div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-count">33 avis Google</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Le service était rapide et le personnel adorable. La pizza était excellente — on sent de bons ingrédients et la pâte avait une texture et une saveur remarquables.</p>
+      <div class="review-author">
+        <div class="review-avatar">F</div>
+        <div>
+          <div class="review-name">Filip Čajka</div>
+          <div class="review-date">Il y a 4 mois</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Très accueillants et sympathiques. Très ponctuel et les pizzas sont très bonnes. J'y retourne dès que possible !</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Marc Briffaut</div>
+          <div class="review-date">Il y a 1 mois</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">À ne pas rater ! Pizzas délicieuses et prêtes en un rien de temps, personnalisables à souhait et garnies avec générosité de bons produits.</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:var(--gold)">A</div>
+        <div>
+          <div class="review-name">Aurélia</div>
+          <div class="review-date">Guide Local · Il y a 1 an</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO / CTA -->
+<section class="info-section" id="contact">
+  <div class="info-inner">
+    <div>
+      <div class="section-label">Nous trouver</div>
+      <h2 class="section-title">Venez nous <em style="color:rgba(255,255,255,0.75)">rendre visite</em></h2>
+      <p class="info-text">On vous attend avec une pizza chaude. Sur place, en emporté ou en livraison — à vous de choisir.</p>
+      <div class="info-details">
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div class="info-row-text">
+            <strong>Adresse</strong>
+            <span>Rue Emile Baudrux 12<br>6720 Habay, Belgique</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div class="info-row-text">
+            <strong>Horaires</strong>
+            <span>Ouvert à partir de 17h30<br>Tous les jours (sauf jours fériés)</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div class="info-row-text">
+            <strong>Téléphone</strong>
+            <span><a href="tel:0476032424" style="color:rgba(255,255,255,0.65);text-decoration:none">0476 03 24 24</a></span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="info-row-text">
+            <strong>Réseaux sociaux</strong>
+            <span><a href="https://facebook.com" target="_blank" style="color:rgba(255,255,255,0.65);text-decoration:none">Facebook — Di Roma Pizzeria</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-cta-box">
+      <h3>Prêt à commander ?</h3>
+      <p>Appelez-nous directement ou passez nous voir. On prépare votre pizza avec amour !</p>
+      <a href="tel:0476032424" class="btn-white">Appeler maintenant</a>
+      <br>
+      <a href="https://www.google.com/maps/search/Di+Roma+Pizzeria+Habay" target="_blank" class="btn-white-outline">Itinéraire Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Di <span>Roma</span></div>
+    <ul class="footer-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Di Roma Pizzeria · Rue Emile Baudrux 12, 6720 Habay</span>
+    <div class="footer-socials">
+      <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook">f</a>
+      <a href="tel:0476032424" class="social-btn" aria-label="Téléphone">☎</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
